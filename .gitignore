@@ -1,0 +1,12 @@
+﻿# Kubernetes
+*.log
+.kube/cache/
+.kube/http-cache/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
