@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: synergychat-crawler
+  namespace: crawler
+  labels:
+    app: synergychat-crawler
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: synergychat-crawler
+  template:
+    metadata:
+      labels:
+        app: synergychat-crawler
+    spec:
+      containers:
+      - name: crawler-1
+        image: bootdotdev/synergy-chat-crawler:v1.0.0
+        ports:
+        - containerPort: 8080
+        volumeMounts:
+        - name: cache-volume
+          mountPath: /cache
+      - name: crawler-2
+        image: bootdotdev/synergy-chat-crawler:v1.0.0
+        ports:
+        - containerPort: 8081
+        volumeMounts:
+        - name: cache-volume
+          mountPath: /cache
+      - name: crawler-3
+        image: bootdotdev/synergy-chat-crawler:v1.0.0
+        ports:
+        - containerPort: 8082
+        volumeMounts:
+        - name: cache-volume
+          mountPath: /cache
+      volumes:
+      - name: cache-volume
+        emptyDir: {}

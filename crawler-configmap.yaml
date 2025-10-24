@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: synergychat-crawler-config
+  namespace: crawler
+data:
+  CRAWLER_TARGET_URL: "http://synergychat-api:8080"
